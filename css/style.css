@@ -97,6 +97,8 @@ a:hover { color: var(--accent-hover); }
 .lead { margin: 0; font-size: 20px; color: var(--ink-2); max-width: 54ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
 .actions .mail { color: var(--ink); font-weight: 600; }
+.alt-contact { margin: -14px 0 0; font-size: 16px; color: var(--muted); }
+.alt-contact strong { color: var(--ink); font-weight: 600; }
 
 /* Labelled sections (B layout: label column + content column) */
 .block { border-top: 1px solid var(--line); }
