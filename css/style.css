@@ -186,9 +186,13 @@ a:hover { color: var(--accent-hover); }
 .page-title { margin: 0; font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li { border-bottom: 1px solid var(--line); }
-.post-list a { display: flex; flex-direction: column; gap: 2px; padding: 20px 0; text-decoration: none; color: var(--ink); }
-.post-list time { font-size: 14px; color: var(--muted); }
-.post-list span { font-size: 21px; font-weight: 700; }
+.post-list a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "date arrow" "title arrow"; align-items: center; column-gap: 24px; row-gap: 4px; padding: 20px 16px; margin: 0 -16px; border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: background .15s; }
+.post-list a time { grid-area: date; margin: 0; font-size: 14px; color: var(--muted); }
+.post-list .post-title { grid-area: title; font-size: 21px; font-weight: 700; line-height: 1.3; transition: color .15s; }
+.post-list .post-arrow { grid-area: arrow; font-size: 22px; font-weight: 600; color: var(--accent); transition: transform .15s; }
+.post-list a:hover, .post-list a:focus-visible { background: var(--card); }
+.post-list a:hover .post-title, .post-list a:focus-visible .post-title { color: var(--accent); }
+.post-list a:hover .post-arrow, .post-list a:focus-visible .post-arrow { transform: translateX(4px); }
 .article { max-width: 720px; margin: 0 auto; padding: 48px 32px 96px; }
 .article time { display: block; margin: 12px 0 32px; color: var(--muted); font-size: 15px; }
 .article p, .article li { font-size: 19px; line-height: 1.75; }

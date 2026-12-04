@@ -16,6 +16,6 @@ Development happens here (yama-assistant); Steven copies the finished files into
 ## How to update
 - **Credit:** copy one `<a class="credit">` block in `index.html`, set `href`, image, title, description.
 - **Playlist:** add a `<button class="genre" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLAYLIST_ID">Genre</button>`.
-- **Blog post:** copy `blog/writing-good-vs-fitting-music.html`, change the content, add an `<li>` to `blog/index.html`.
+- **Blog post:** copy `blog/writing-good-vs-fitting-music.html`, change the content, then copy the existing `<li>` in `blog/index.html` (keeps the date, title and arrow markup) and put the new one on top.
 
 Open TODOs are marked `TODO` / `[brackets]` in the HTML.
