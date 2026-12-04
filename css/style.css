@@ -183,6 +183,8 @@ a:hover { color: var(--accent-hover); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .site-footer a { color: var(--dark-text); }
 .site-footer a:hover { color: #FFFFFF; }
+.site-footer nav a { display: inline-flex; align-items: center; gap: 7px; }
+.site-footer .icon { width: 16px; height: 16px; flex: none; fill: currentColor; }
 
 /* Blog */
 .page-title { margin: 0; font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
