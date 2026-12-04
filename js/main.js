@@ -25,7 +25,7 @@
       b.textContent = 'Load YouTube video';
       b.addEventListener('click', function () { ytAllowed = true; show(btn); });
       var note = document.createElement('p');
-      note.innerHTML = 'Loading the video connects to YouTube (Google), which receives your IP address and may set cookies. See the <a href="privacy.html#youtube">privacy policy</a>.';
+      note.innerHTML = 'Loading the video connects to YouTube (Google), which receives your IP address and may set cookies.';
       gate.appendChild(b);
       gate.appendChild(note);
       player.appendChild(gate);
