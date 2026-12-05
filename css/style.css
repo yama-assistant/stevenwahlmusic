@@ -218,8 +218,8 @@ a:hover { color: var(--accent-hover); }
   .article { padding: 32px 20px 64px; }
 }
 
-/* Testimonial carousel: all slides share one grid cell, so the box keeps the
-   height of the longest quote and nothing jumps when switching. */
+/* Carousels (testimonials, credits): all slides share one grid cell, so the box
+   keeps the height of the tallest slide and nothing jumps when switching. */
 .carousel .slides { display: grid; gap: 32px; }
 .carousel-nav { display: none; }
 .carousel.is-ready .slides { gap: 0; }
@@ -241,3 +241,16 @@ a:hover { color: var(--accent-hover); }
 .carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #CFCEC7; transition: background .2s, width .2s; }
 .carousel-dot[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .carousel.is-ready .slide { transition: none; } }
+
+/* Credits carousel: one card at a time. On wider screens the card is laid out
+   side by side (screenshot left, text right) so it doesn't become one huge image. */
+.credits-carousel .slides { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+.credits-carousel .slide { display: flex; }
+.credits-carousel .credit { flex: 1; }
+.credits-carousel.is-ready .slides { grid-template-columns: 1fr; }
+.credits-carousel.is-ready .credit:hover { transform: none; }
+@media (min-width: 640px) {
+  .credits-carousel.is-ready .credit { flex-direction: row; }
+  .credits-carousel.is-ready .credit img { width: 45%; flex: none; aspect-ratio: auto; height: auto; }
+  .credits-carousel.is-ready .credit-body { padding: 22px 24px; }
+}

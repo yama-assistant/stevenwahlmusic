@@ -46,16 +46,15 @@
   show(buttons[0]);
 })();
 
-// Testimonial carousel: one quote at a time, arrows + dots + swipe.
+// Carousels (testimonials, credits): one slide at a time, arrows + dots + swipe.
 // Auto-advances every 10 s until the visitor navigates manually (then it stops for good);
 // it also pauses while hovered or focused so a quote isn't swapped mid-read.
-// Without JS all quotes simply show stacked.
-(function () {
-  var root = document.querySelector('.carousel');
-  if (!root) return;
+// Without JS all slides simply show stacked.
+document.querySelectorAll('.carousel').forEach(function (root) {
   var slides = root.querySelectorAll('.slide');
   var dotsBox = root.querySelector('.carousel-dots');
   if (slides.length < 2) return;
+  var itemName = root.getAttribute('data-item') || 'slide';
   var current = 0, dots = [];
   var AUTO_MS = 10000, timer = null, stopped = false, paused = false;
 
@@ -63,7 +62,7 @@
     var d = document.createElement('button');
     d.type = 'button';
     d.className = 'carousel-dot';
-    d.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+    d.setAttribute('aria-label', 'Show ' + itemName + ' ' + (i + 1));
     d.addEventListener('click', function () { manual(i); });
     dotsBox.appendChild(d);
     dots.push(d);
@@ -104,7 +103,7 @@
   root.classList.add('is-ready');
   go(0);
   timer = setInterval(tick, AUTO_MS);
-})();
+});
 
 // Dynamic age in the About intro, calculated from data-birthday (YYYY-MM-DD).
 // Without JS the span stays hidden and the sentence reads "a composer and…".
